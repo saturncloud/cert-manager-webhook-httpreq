@@ -24,4 +24,7 @@ RUN apk add --no-cache --upgrade ca-certificates && \
 
 COPY --from=build /workspace/webhook /usr/local/bin/webhook
 
+# Run as an unprivileged user.
+USER 65534:65534
+
 ENTRYPOINT ["webhook"]
